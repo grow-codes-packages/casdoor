@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/grow-codes-packages/casdoor/compare/typescript-v0.1.0...typescript-v0.1.1) (2026-12-06)
+
+
+### Dependencies
+
+* **typescript:** Bump the typescript group across 1 directory with 5 updates ([#13](https://github.com/grow-codes-packages/casdoor/issues/13)) ([c4349bd](https://github.com/grow-codes-packages/casdoor/commit/c4349bd5e6f1e21b5d9c929dc803428da4370c63))
+
 ## 0.1.0 (2026-11-20)
 
 
