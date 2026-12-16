@@ -334,7 +334,8 @@ def _async(method: Callable[..., _T]) -> Callable[..., Any]:
 
     @functools.wraps(method)
     async def wrapper(self: AsyncCasdoorClient, *args: Any, **kwargs: Any) -> _T:
-        return await asyncio.to_thread(getattr(self._sync, name), *args, **kwargs)
+        call: Callable[..., _T] = getattr(self._sync, name)
+        return await asyncio.to_thread(call, *args, **kwargs)
 
     return wrapper
 
