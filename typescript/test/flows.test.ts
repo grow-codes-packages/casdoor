@@ -378,6 +378,21 @@ describe("pure helpers", () => {
     expect(userNameFor("@y")).toBe("user");
   });
 
+  it("derives user names from long input in linear time", () => {
+    const dashes = "-".repeat(100_000);
+    const started = performance.now();
+    // The run of separators must not be at the start or the end: that is the slow case of a regex.
+    const name = userNameFor(`a${dashes}b@x.test`);
+    const elapsed = performance.now() - started;
+    expect(name).toBe("a" + "-".repeat(38));
+    expect(elapsed).toBeLessThan(500); // the quadratic version took seconds
+    // Long input is trimmed before it is cut, so the separators never hide the name behind them.
+    expect(userNameFor(`${dashes}bob@x.test`)).toBe("bob");
+    expect(userNameFor(`bob${dashes}@x.test`)).toBe("bob");
+    expect(userNameFor(dashes)).toBe("user");
+    expect(userNameFor("x@y", `_${"n".repeat(60)}_`)).toBe("n".repeat(39));
+  });
+
   it("toTokenSet keeps optional fields", () => {
     const t = toTokenSet({ access_token: "a", expires_in: 0, scope: "openid" }, 0);
     expect(t).toEqual({ accessToken: "a", tokenType: "Bearer", scope: "openid" });
