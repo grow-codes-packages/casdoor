@@ -115,7 +115,9 @@ export function userNameFor(email: string, username?: string): string {
   if (username !== undefined && USER_NAME.test(username)) return username;
   const base = (username ?? email.split("@")[0] ?? "")
     .replace(/[^A-Za-z0-9_-]+/g, "-")
-    .replace(/^[-_]+|[-_]+$/g, "")
-    .slice(0, 39);
-  return base === "" ? "user" : base;
+    .replace(/^[-_]+/, "");
+  // Trailing separators go in a loop: /[-_]+$/ takes quadratic time on a long run in the middle.
+  let end = base.length;
+  while (end > 0 && "-_".includes(base.charAt(end - 1))) end -= 1;
+  return base.slice(0, Math.min(end, 39)) || "user";
 }
